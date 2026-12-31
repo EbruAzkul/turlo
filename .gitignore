@@ -1,0 +1,16 @@
+# Derleme çıktıları
+build/
+.dart_tool/
+.flutter-plugins-dependencies
+android/.gradle/
+android/local.properties
+
+# Düzenleyici dosyaları
+*.iml
+.idea/
+.vscode/
+
+# İmza anahtarı asla paylaşılmaz
+key.properties
+*.jks
+*.keystore

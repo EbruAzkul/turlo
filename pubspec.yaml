@@ -1,0 +1,33 @@
+name: turlo
+description: "Turlo: renkli vagon bulmacası."
+publish_to: 'none'
+version: 2.1.0+3
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.5.5
+  audioplayers: ^6.7.1
+  google_mobile_ads: ^7.0.0
+  in_app_review: ^2.0.12
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sfx/
+    - assets/font/roboto_license.txt
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/font/roboto-medium.ttf
+          weight: 500
+        - asset: assets/font/roboto-black.ttf
+          weight: 900
