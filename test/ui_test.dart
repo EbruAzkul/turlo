@@ -33,6 +33,9 @@ Future<void> run(WidgetTester t, [double sec = .5]) async {
   }
 }
 
+/// Ekran geçişi bitene kadar bekler; süresi Flutter sürümüne göre değişir (3.35: 300 ms, 3.47: 450 ms).
+Future<void> page(WidgetTester t) => run(t, 1);
+
 Future<SharedPreferences> app(WidgetTester t, {Map<String, Object> saved = const {}, Size size = const Size(390, 844)}) async {
   screen(t, size);
   SharedPreferences.setMockInitialValues({'sessiz': true, ...saved});
@@ -125,9 +128,9 @@ void main() {
     final p = await app(t);
     lang = 0;
     await t.tap(find.byIcon(Icons.settings_rounded));
-    await run(t);
+    await page(t);
     await t.tap(find.byIcon(Icons.arrow_back_rounded));
-    await run(t);
+    await page(t);
     await t.tap(lab('Oyna'));
     await run(t, 1);
     final s = st(t), h = s.hint!;
@@ -357,13 +360,13 @@ void main() {
     await app(t);
     lang = 0;
     await t.tap(find.byIcon(Icons.calendar_month_rounded));
-    await run(t);
+    await page(t);
     await t.tap(lab('Oyna').last);
     await run(t, 1);
     await solve(t);
     expect(find.text('1 gün'), findsOneWidget);
     await t.tap(lab('Tamam'));
-    await run(t);
+    await page(t);
     expect(find.byType(PlayScreen), findsNothing);
     expect(find.byIcon(Icons.check_rounded), findsOneWidget);
   });
@@ -372,7 +375,7 @@ void main() {
     await app(t, saved: {'kayit': (Game()..at = 41).encode()});
     lang = 0;
     await t.tap(find.byIcon(Icons.photo_library_rounded));
-    await run(t);
+    await page(t);
     expect(find.text('Albüm  40/75'), findsOneWidget);
     await t.drag(find.byType(GridView), const Offset(0, -3000));
     await run(t);
@@ -418,10 +421,10 @@ void main() {
       for (final icon in [Icons.settings_rounded, Icons.calendar_month_rounded, Icons.photo_library_rounded, Icons.palette_rounded]) {
         await t.ensureVisible(find.byIcon(icon));
         await t.tap(find.byIcon(icon));
-        await run(t);
+        await page(t);
         expect(t.takeException(), null, reason: '$z $icon');
         await t.tap(find.byIcon(Icons.arrow_back_rounded));
-        await run(t);
+        await page(t);
       }
       await t.ensureVisible(lab(tr('play')).first);
       await t.tap(lab(tr('play')).first);
@@ -437,7 +440,7 @@ void main() {
     await app(t);
     lang = 0;
     await t.tap(find.byIcon(Icons.settings_rounded));
-    await run(t);
+    await page(t);
     await t.tap(lab('Gizlilik politikası'));
     await run(t);
     expect(find.textContaining('AdMob'), findsOneWidget);
@@ -504,10 +507,10 @@ void main() {
         for (final icon in [Icons.settings_rounded, Icons.calendar_month_rounded, Icons.photo_library_rounded, Icons.palette_rounded]) {
           await t.ensureVisible(find.byIcon(icon));
           await t.tap(find.byIcon(icon));
-          await run(t);
+          await page(t);
           expect(t.takeException(), null, reason: '$z ${langs[l]} $icon');
           await t.tap(find.byIcon(Icons.arrow_back_rounded));
-          await run(t);
+          await page(t);
         }
         await t.pumpWidget(const SizedBox());
       }
